@@ -1,0 +1,8 @@
+bin/
+obj/
+data/*.db
+/manga-shelf.db
+*.db-shm
+*.db-wal
+.DS_Store
+.zed/
