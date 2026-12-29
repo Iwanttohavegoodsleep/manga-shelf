@@ -29,6 +29,10 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 <img src="docs/screenshots/story.png" alt="The story screen for Chobits, offering to read chapter 13" width="850">
 
+**The reader goes from right to left**, with two pages on a wide screen and one on a phone.
+
+<img src="docs/screenshots/reader.png" alt="Two pages of Nana side by side in the reader" width="850">
+
 **The player comes in navy, wine and black.**
 
 | Wine, with snow | Black, with petals |
@@ -47,7 +51,7 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 - **Tracks your reading:** status, chapters read, your score and a note. Filter by status and genre, and sort four ways.
 - **Finds manga** on AniList and in every reading source at once.
-- **Reads chapters** from right to left, two pages on a wide screen and one on a phone, with page turns, zoom and autoplay, and opens at the page where you stopped.
+- **Reads chapters** with page turns, zoom and autoplay, and opens at the page where you stopped.
 - **Saves chapters:** one as CBZ, several as a ZIP, or kept on the server.
 - **Plays music** while you read, with a playlist and a moving equaliser.
 - **Shares with friends** through a link that switches itself off. Each friend gets a private shelf.
@@ -146,5 +150,6 @@ They run the whole site against a stand-in for AniList and for the manga server,
 ## Credits
 
 - Manga details and covers come from [AniList](https://anilist.co). The covers belong to their publishers.
+- The pages in the reader screenshot are from *Nana* by Ai Yazawa, published in English by VIZ Media.
 - The fonts are PixelMplus, DotGothic16 and Cinzel ([licences](wwwroot/fonts/LICENSES.txt)).
 - The wallpaper photographers and their licences are in [`walls.json`](wwwroot/walls/walls.json), and in the app under Config.
