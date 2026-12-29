@@ -1,0 +1,298 @@
+[
+  {
+    "id": "sunflowers",
+    "name": "Sunflowers",
+    "group": "Flowers",
+    "by": "Koichi_Hayakawa",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Find47_Niigata-Vitamin_color_(Yamamotoyama_Kogen_sunflower_field,_Ojiya_City)-m.jpg"
+  },
+  {
+    "id": "sundusk",
+    "name": "Sunflower hill",
+    "group": "Flowers",
+    "by": "taku-k",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E3%83%92%E3%83%9E%E3%83%AF%E3%83%AA%E7%95%91(%E5%8C%97%E7%AB%9C%E7%94%BA%EF%BC%89%EF%BC%8DSunflower_field(Hokuryu-tyou)_-_panoramio.jpg"
+  },
+  {
+    "id": "sunbig",
+    "name": "Big sunflowers",
+    "group": "Flowers",
+    "by": "Douglas Perkins",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunflowers_at_Farm_Tomita.jpg"
+  },
+  {
+    "id": "hydrangea",
+    "name": "Hydrangea road",
+    "group": "Flowers",
+    "by": "Shift",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:(%E5%8D%83%E8%91%89%E7%9C%8C)_%E9%BA%BB%E7%B6%BF%E5%8E%9F%E9%AB%98%E5%8E%9F%E3%80%82%E3%81%99%E3%81%93%E3%81%97%E6%99%82%E6%9C%9F%E3%81%8C%E9%81%85%E3%81%8F%E3%81%AA%E3%82%8B%E3%81%8C%E3%80%81%E3%82%A2%E3%82%B8%E3%82%B5%E3%82%A4%E3%81%8C%E5%92%B2%E3%81%8D%E4%B9%B1%E3%82%8C%E3%82%8B%E5%B1%B1%E3%81%8C%E3%81%82%E3%82%8B_-_panoramio.jpg"
+  },
+  {
+    "id": "hydshrine",
+    "name": "Shrine garden",
+    "group": "Flowers",
+    "by": "Dokudami",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Awaizinzya_15.jpg"
+  },
+  {
+    "id": "hydpurple",
+    "name": "Purple blooms",
+    "group": "Flowers",
+    "by": "Dokudami",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Awaizinzya_14.jpg"
+  },
+  {
+    "id": "hydfence",
+    "name": "Hydrangea path",
+    "group": "Flowers",
+    "by": "Dokudami",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Awaizinzya_17.jpg"
+  },
+  {
+    "id": "lavender",
+    "name": "Lavender hill",
+    "group": "Flowers",
+    "by": "RJD",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Farm-Tomita.Irodori-no-Hatake01.JPG"
+  },
+  {
+    "id": "lavclose",
+    "name": "Lavender",
+    "group": "Flowers",
+    "by": "Big Ben in Japan",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lavender_(52271752804).jpg"
+  },
+  {
+    "id": "cosmosdawn",
+    "name": "Cosmos sunrise",
+    "group": "Flowers",
+    "by": "oaaioai on Panoramio",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shirakimine_Highland_-_panoramio.jpg"
+  },
+  {
+    "id": "cosmossky",
+    "name": "Cosmos and sky",
+    "group": "Flowers",
+    "by": "Kakidai",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cosmos_Kinchakuda_5.JPG"
+  },
+  {
+    "id": "flowerhills",
+    "name": "Flower hills",
+    "group": "Flowers",
+    "by": "Dokudami",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Biei20220907_1.jpg"
+  },
+  {
+    "id": "lily",
+    "name": "Spider lily",
+    "group": "Flowers",
+    "by": "Takashi Hososhima",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Black_swallowtail_butterfly_and_red_spider_lily_(9874609193).jpg"
+  },
+  {
+    "id": "sakura",
+    "name": "Sakura path",
+    "group": "Flowers",
+    "by": "HarueFukuiJapan",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Asuwa1000x640.JPG"
+  },
+  {
+    "id": "maple",
+    "name": "Maple leaves",
+    "group": "Flowers",
+    "by": "Chi King",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2_weeks_ago_in_Kyoto_(JAPAN)_(11533368946).jpg"
+  },
+  {
+    "id": "snowpath",
+    "name": "Snowy path",
+    "group": "Snow and winter",
+    "by": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Metasequoia_avenue_of_the_Seitaikei_Park_20250211b.jpg"
+  },
+  {
+    "id": "snowpark",
+    "name": "Snowy park",
+    "group": "Snow and winter",
+    "by": "あおもりくま,(Aomorikuma)",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fagus_crenata_R0012194_xmp_e.jpg"
+  },
+  {
+    "id": "snownight",
+    "name": "Snowy night",
+    "group": "Snow and winter",
+    "by": "Nagono",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:North_4_West_3_-_panoramio.jpg"
+  },
+  {
+    "id": "snowtrees",
+    "name": "Snowy trees",
+    "group": "Snow and winter",
+    "by": "t-konno",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Morning_landscape_-_panoramio.jpg"
+  },
+  {
+    "id": "snowriver",
+    "name": "Snowy river",
+    "group": "Snow and winter",
+    "by": "resource70",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:20050101_cimg0247_1600_-_panoramio.jpg"
+  },
+  {
+    "id": "snowblue",
+    "name": "Blue snow dusk",
+    "group": "Snow and winter",
+    "by": "Chi King",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:500px_photo_(188686881).jpeg"
+  },
+  {
+    "id": "villagenight",
+    "name": "Village night",
+    "group": "Snow and winter",
+    "by": "tsuda",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Night_in_Shirakawago_-_Flickr_-_tsuda.jpg"
+  },
+  {
+    "id": "village",
+    "name": "Snowy village",
+    "group": "Snow and winter",
+    "by": "ESU",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ogimachi,_Shirakawa,_Ono_District,_Gifu_Prefecture_501-5627,_Japan_-_panoramio_(2).jpg"
+  },
+  {
+    "id": "snowtrain",
+    "name": "Snow train",
+    "group": "Snow and winter",
+    "by": "Gohachiyasu1214",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Eizan_Electric_Railway_Kurama_Line1991-09.jpg"
+  },
+  {
+    "id": "lonetree",
+    "name": "Lone tree",
+    "group": "Snow and winter",
+    "by": "Chi King",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:500px_photo_(188686961).jpeg"
+  },
+  {
+    "id": "snowwalk",
+    "name": "Snowy walk",
+    "group": "Snow and winter",
+    "by": "百合の國",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ogimachi,_Shirakawa,_Ono_District,_Gifu_Prefecture_501-5627,_Japan_-_panoramio_(18).jpg"
+  },
+  {
+    "id": "onsen",
+    "name": "Hot springs",
+    "group": "Snow and winter",
+    "by": "lumoplank",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Architecture_of_Ginzan_Onsen.jpg"
+  },
+  {
+    "id": "treerow",
+    "name": "Winter trees",
+    "group": "Snow and winter",
+    "by": "Chi King",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:500px_photo_(188686939).jpeg"
+  },
+  {
+    "id": "summer",
+    "name": "Summer sky",
+    "group": "Sky and town",
+    "by": "thnchiba",
+    "license": "CC BY 2.1 jp",
+    "page": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_cloud1.jpg"
+  },
+  {
+    "id": "seaside",
+    "name": "Seaside",
+    "group": "Sky and town",
+    "by": "Vitor Coelho Nisida",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:-i---i-_(53016541512).jpg"
+  },
+  {
+    "id": "fields",
+    "name": "Countryside",
+    "group": "Sky and town",
+    "by": "contri",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cumulonimbus_cloud_(19601429363).jpg"
+  },
+  {
+    "id": "classroom",
+    "name": "Old classroom",
+    "group": "Sky and town",
+    "by": "Kohei Fujii",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:3%E4%BA%BA%E3%81%AE%E6%95%99%E5%AE%A4_(7191716708).jpg"
+  },
+  {
+    "id": "sunset",
+    "name": "Sunset",
+    "group": "Sky and town",
+    "by": "halfrain",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_vapor_trail_of_an_airplane_like_a_comet_reflecting_the_ray_of_setting_sun.jpg"
+  },
+  {
+    "id": "tower",
+    "name": "Tokyo Tower",
+    "group": "Sky and town",
+    "by": "Ed Stuurman",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Sunset_Gradient_Panorama_from_Roppongi_Observation_Deck_-_Ed_Stuurman.jpg"
+  },
+  {
+    "id": "fireworks",
+    "name": "Fireworks",
+    "group": "Sky and town",
+    "by": "Krmt",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:20130727200552_DSC_3411.JPG"
+  },
+  {
+    "id": "rain",
+    "name": "Rainy street",
+    "group": "Sky and town",
+    "by": "Maksym Kozlenko",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2008-06-29_Night_in_Tokyo_02.jpg"
+  },
+  {
+    "id": "castle",
+    "name": "Moonlit castle",
+    "group": "Sky and town",
+    "by": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:024_Full_moon_rising_behind_Tourbillon_Castle_at_night_Photo_by_Giles_Laurent.jpg"
+  }
+]

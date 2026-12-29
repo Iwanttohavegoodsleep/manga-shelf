@@ -1,0 +1,139 @@
+/* The reader. The pages stay clean and sharp; only what is around them looks old. */
+
+#reader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #04092a;
+}
+#reader-glass { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+#reader > :is(header, footer) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: linear-gradient(#5f86e0 0 6px, #3c5cb8 6px 13px, #22389a 13px 19px, #16287c 19px);
+  border-bottom: 1px solid #c4d6ff;
+  zoom: var(--scale);
+}
+#reader > footer { border: 0; border-top: 1px solid #c4d6ff; }
+#reader-title, #reader-chapter { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#reader-title { font: 700 12px/14px Pixel12; }
+#reader-source { margin-left: auto; font: 10px/12px Pixel10; color: #b9ceff; white-space: nowrap; }
+#reader-music { width: 22px; height: 17px; }
+
+#reader-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  outline: 0;
+  touch-action: none;
+  user-select: none;
+}
+#reader-stage.zoomed { cursor: grab; }
+#reader-stage.drag { cursor: grabbing; }
+
+#book {
+  --page-width: 300px;
+  position: relative;
+  display: flex;
+  perspective: 2600px;
+  transform-origin: 0 0;
+  transition: translate .45s;
+}
+.page, .face { background: #fff; }
+.page {
+  position: relative;
+  width: var(--page-width);
+  height: calc(var(--page-width) * 1.45);
+  overflow: hidden;
+  outline: 2px solid #02051a;
+}
+.page.none { visibility: hidden; }
+#book.one #page-right { display: none; }
+#book img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+.wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 12px/14px Pixel12;
+  color: #5a6ea8;
+  zoom: var(--scale);
+}
+
+/* A soft shadow along the spine, on whichever side it is */
+#book:not(.one) .page::after, .face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(var(--spine, 270deg), #0006, #0002 4%, #0000 11%);
+}
+#page-right, .forward .back, .backward .face:first-child { --spine: 90deg; }
+
+/* The sheet that turns */
+.leaf { position: absolute; top: 0; z-index: 3; width: var(--page-width); height: 100%; transform-style: preserve-3d; }
+.leaf.forward { left: 0; transform-origin: 100% 50%; }
+.leaf.backward { left: var(--page-width); transform-origin: 0 50%; }
+.face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); }
+
+.side { position: absolute; top: 50%; width: 26px; height: 34px; margin-top: -17px; zoom: var(--scale); }
+.side.next { left: 9px; }
+.side.previous { right: 9px; }
+
+#reader-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  z-index: 5;
+  width: max-content;
+  max-width: 90%;
+  padding: 6px 12px;
+  text-align: center;
+  pointer-events: none;
+  translate: -50% 0;
+  zoom: var(--scale);
+}
+#chapter-end {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  display: grid;
+  gap: 7px;
+  width: min(260px, 92%);
+  padding: 14px;
+  translate: -50% -50%;
+  zoom: var(--scale);
+}
+#chapter-end .px { margin: 0 auto 3px; }
+#chapter-end .btn { padding: 4px; font: 12px/14px Pixel12; }
+
+#page-status {
+  flex: none;
+  width: 110px;
+  padding: 2px 6px;
+  color: #7dffc8;
+  white-space: nowrap;
+  background: #07201c;
+  border: 1px solid;
+  border-color: #02051a #8fb0f5 #8fb0f5 #02051a;
+}
+#page-slider { flex: 1; direction: rtl; background: #06103c; }
+
+@media (max-width: 760px) {
+  #reader > header { flex-wrap: wrap; gap: 4px; padding: 4px 6px; }
+  #reader-title { flex: 1 1 40%; }
+  #reader-source { order: 9; flex-basis: 100%; margin: 0; }
+  #reader-pages { display: none; }
+  .side { top: auto; bottom: 34px; height: 24px; }
+  #page-status { width: 88px; }
+  #reader .btn { padding: 1px 4px; }
+}

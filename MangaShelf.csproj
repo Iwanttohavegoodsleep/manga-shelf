@@ -4,10 +4,17 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Keep the test project and the owner's files out of this build. Not data/**: that also matches Data/. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;data/library/**;data/temp/**;data/guests/**;data/covers/**;data/music/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Data/sample-shelf.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

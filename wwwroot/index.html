@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manga Shelf</title>
+  <meta name="description" content="A manga tracker and reader that looks like a visual novel from 2002.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/player.css">
+  <link rel="stylesheet" href="/css/screens.css">
+  <link rel="stylesheet" href="/css/reader.css">
+  <link rel="stylesheet" href="/css/windows.css">
+  <link rel="stylesheet" href="/css/phone.css">
+  <link rel="stylesheet" href="/css/tv.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body data-skin="navy">
+  <canvas id="wallpaper" aria-hidden="true"></canvas>
+
+  <main id="player" hidden>
+    <canvas id="body" width="600" height="440" aria-hidden="true"></canvas>
+
+    <div id="title-bar">
+      <h1 data-silver="11">Manga Shelf</h1>
+      <span class="outlined" id="now"></span>
+      <button class="win" id="minimise" title="Hide the player" aria-label="Hide the player"><i class="icon" data-icon="minimise"></i></button>
+      <button class="win" id="maximise" title="Full screen" aria-label="Full screen"><i class="icon" data-icon="maximise"></i></button>
+      <button class="win" id="power-off" title="Power off" aria-label="Power off"><i class="icon" data-icon="close"></i></button>
+    </div>
+
+    <nav id="menu" class="outlined" aria-label="Screens">
+      <button data-screen="story"><i class="icon" data-icon="star"></i>Story<small lang="ja">ストーリー</small></button>
+      <button data-screen="library"><i class="icon" data-icon="star"></i>Library<small lang="ja">メモリーカード</small></button>
+      <button data-screen="search"><i class="icon" data-icon="star"></i>Search<small lang="ja">さがす</small></button>
+      <button data-screen="saves"><i class="icon" data-icon="star"></i>Saves<small lang="ja">ダウンロード</small></button>
+      <button data-screen="config"><i class="icon" data-icon="star"></i>Config<small lang="ja">せってい</small></button>
+    </nav>
+    <canvas id="bars" width="92" height="90" aria-hidden="true"></canvas>
+
+    <div id="screen">
+      <canvas class="full" id="glass" width="475" height="356" aria-hidden="true"></canvas>
+
+      <section class="pane" id="title" data-pane="title">
+        <h2 data-silver="46">Manga Shelf</h2>
+        <p lang="ja">マンガシェルフ</p>
+        <nav class="outlined" aria-label="Start">
+          <button data-screen="library"><i class="icon" data-icon="star"></i>Start</button>
+          <button data-screen="story"><i class="icon" data-icon="star"></i>Continue</button>
+          <button data-screen="search"><i class="icon" data-icon="star"></i>Search</button>
+          <button data-screen="config"><i class="icon" data-icon="star"></i>Config</button>
+        </nav>
+        <footer id="edition"></footer>
+      </section>
+
+      <section class="pane" id="story" data-pane="story" hidden>
+        <canvas class="full" id="art" width="475" height="356" aria-hidden="true"></canvas>
+        <div id="shade"></div>
+        <div id="art-lines"></div>
+        <canvas class="full" id="weather" width="475" height="356" aria-hidden="true"></canvas>
+        <div id="choices" class="outlined"></div>
+        <div id="talk" class="box">
+          <h2 id="name" class="outlined"></h2>
+          <p id="line" class="outlined"></p>
+          <i id="more" class="icon" data-icon="gem"></i>
+          <div id="quick">
+            <button class="btn" id="quick-save" title="Save the next chapter to your PC">SAVE</button>
+            <button class="btn" data-screen="library" title="Open the library">LOAD</button>
+            <button class="btn" id="quick-skip" title="Next manga">SKIP</button>
+            <button class="btn" id="quick-log" title="The story so far">LOG</button>
+            <button class="btn" id="quick-note" title="Your status, score and note">NOTE</button>
+            <button class="btn" data-screen="config">CONFIG</button>
+          </div>
+        </div>
+        <div id="chapter-done" role="status" hidden></div>
+      </section>
+
+      <section class="pane" id="library" data-pane="library" hidden>
+        <header class="head"><h2 data-silver="15">Memory card</h2><span id="filters"></span></header>
+        <div id="slots" role="listbox" aria-label="Your manga"></div>
+        <aside id="details" class="box outlined"></aside>
+        <div id="pager" class="outlined">
+          <select id="sort" class="field" aria-label="Sort by"></select>
+          <span id="pages"></span>
+          <select id="genre" class="field" aria-label="Genre"></select>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="search" hidden>
+        <header class="head"><h2 data-silver="15">Search</h2></header>
+        <div class="body">
+          <form class="find" id="search-form">
+            <input class="field" id="search-text" aria-label="Manga title" placeholder="Type a manga title" maxlength="100" autocomplete="off">
+            <button class="btn">SEARCH</button>
+          </form>
+          <div id="results" aria-live="polite">
+            <p class="empty outlined">Search for any manga. It looks through all the sources on your server.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" data-pane="saves" hidden>
+        <header class="head"><h2 data-silver="15">Saves</h2></header>
+        <div class="body" id="saves"></div>
+      </section>
+
+      <section class="pane" data-pane="config" hidden>
+        <header class="head"><h2 data-silver="15">Config</h2></header>
+        <div class="body outlined">
+          <div id="settings"></div>
+          <details id="credits">
+            <summary>Credits</summary>
+            Music: <a href="https://www.tam-music.com/" target="_blank" rel="noopener noreferrer">TAM Music Factory</a> and
+            <a href="https://maou.audio/" target="_blank" rel="noopener noreferrer">MaouDamashii</a>.
+            Photos, colours reduced: <span id="photo-credits"></span>.
+            Fonts: PixelMplus, DotGothic16, Cinzel. Manga details: AniList.
+          </details>
+        </div>
+      </section>
+
+      <div id="lines"></div>
+    </div>
+
+    <div id="deck">
+      <button id="song" title="Open the playlist" aria-haspopup="dialog">
+        <span id="time">0:00</span><span id="song-name"></span><span id="song-about"></span>
+      </button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Place in the song">
+      <div class="keys">
+        <button class="key" id="song-prev" aria-label="Previous song" title="Previous song"><i class="icon" data-icon="prev"></i></button>
+        <button class="key" id="music-toggle" aria-pressed="true"><i class="icon when-on" data-icon="pause"></i><i class="icon when-off" data-icon="play"></i></button>
+        <button class="key" id="song-next" aria-label="Next song" title="Next song"><i class="icon" data-icon="next"></i></button>
+      </div>
+      <label id="volume-box" title="Volume"><i class="icon" data-icon="volume"></i><input id="volume" type="range" min="0" max="100" aria-label="Volume"></label>
+      <div class="deck-buttons">
+        <button class="btn" id="mode" title="What plays next"></button>
+        <button class="btn" id="open-playlist" title="Open the playlist">PLAYLIST</button>
+      </div>
+    </div>
+  </main>
+
+  <section id="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <canvas id="reader-glass" aria-hidden="true"></canvas>
+    <header>
+      <h2 class="outlined" id="reader-title"></h2>
+      <span id="reader-chapter" class="outlined"></span>
+      <span id="reader-source"></span>
+      <button class="key" id="reader-music"><i class="icon when-on" data-icon="note"></i><i class="icon when-off" data-icon="mute"></i></button>
+      <button class="btn" id="reader-chapters">CHAPTERS</button>
+      <button class="btn" id="reader-songs">SONGS</button>
+      <button class="btn" id="reader-auto" aria-pressed="false" title="Turn the pages by itself">AUTO</button>
+      <button class="btn" id="reader-pages">1 PAGE</button>
+      <button class="btn" id="reader-zoom" aria-pressed="false">ZOOM</button>
+      <button class="btn" id="reader-save" title="Save this chapter to your PC">SAVE</button>
+      <button class="btn" id="reader-close">CLOSE</button>
+    </header>
+    <div id="reader-stage" tabindex="-1">
+      <div id="book"><div class="page" id="page-left"></div><div class="page" id="page-right"></div></div>
+    </div>
+    <button class="key side next" data-turn="1" aria-label="Next page"><i class="icon" data-icon="left"></i></button>
+    <button class="key side previous" data-turn="-1" aria-label="Previous page"><i class="icon" data-icon="right"></i></button>
+    <p id="reader-hint" class="box outlined" hidden>Manga reads from right to left. Press the left side for the next page. <span id="zoom-hint"></span></p>
+    <div id="chapter-end" class="box outlined" hidden></div>
+    <footer>
+      <div id="page-status" role="status"></div>
+      <input id="page-slider" type="range" min="1" aria-label="Page">
+    </footer>
+  </section>
+
+  <button class="btn" id="restore" hidden>▲ Show Manga Shelf</button>
+
+  <div id="chapters" class="pop box outlined" role="dialog" aria-modal="true" aria-labelledby="chapters-title" hidden>
+    <header>
+      <h2 data-silver="15" id="chapters-title">Chapters</h2>
+      <button class="btn" id="chapter-order"></button>
+      <button class="btn" id="chapters-close">CLOSE</button>
+    </header>
+    <span id="chapter-about"></span>
+
+    <div id="chapter-pick">
+      <label id="source-row">Read from<select id="source" class="field"></select></label>
+      <form class="find" id="chapter-search">
+        <label>Go to chapter<input class="field" id="chapter-number" inputmode="decimal" autocomplete="off" maxlength="6"></label>
+        <button class="btn">GO</button>
+      </form>
+      <ul id="chapter-list" class="list"></ul>
+      <footer>
+        <span id="chapter-tools">
+          <button class="btn" id="save-several">SAVE SEVERAL</button>
+          <button class="btn" id="add-files" title="Add your own CBZ files">ADD MY FILES</button>
+          <input id="file-picker" type="file" accept=".cbz,.zip" multiple hidden>
+        </span>
+      </footer>
+    </div>
+
+    <div id="chapter-save" hidden>
+      <div class="range">
+        <label>From chapter<input class="field" id="save-from" inputmode="decimal" autocomplete="off" maxlength="6"></label>
+        <label>to<input class="field" id="save-to" inputmode="decimal" autocomplete="off" maxlength="6"></label>
+      </div>
+      <p>To this PC, they arrive as one ZIP with a CBZ file for each chapter. On the server, they open here even when the source is down.</p>
+      <footer>
+        <button class="btn" id="save-to-pc">TO THIS PC</button>
+        <button class="btn" id="save-on-server">ON THE SERVER</button>
+        <button class="btn" id="save-back">BACK</button>
+      </footer>
+    </div>
+  </div>
+
+  <form id="record" class="pop box outlined" role="dialog" aria-modal="true" aria-labelledby="record-heading" hidden>
+    <header>
+      <h2 data-silver="15" id="record-heading">My record</h2>
+      <button class="btn">SAVE</button>
+      <button type="button" class="btn" id="record-close">CLOSE</button>
+    </header>
+    <p id="record-title"></p>
+    <div class="fields">
+      <span>Status</span><div id="record-statuses"></div>
+      <label for="record-chapters">Chapters read</label>
+      <div>
+        <button type="button" class="btn" data-chapter-step="-1" aria-label="One chapter less">-</button>
+        <input class="field" id="record-chapters" inputmode="numeric" autocomplete="off" maxlength="5">
+        <button type="button" class="btn" data-chapter-step="1" aria-label="One chapter more">+</button>
+        <span id="record-total"></span>
+      </div>
+      <span>My score</span><div id="record-scores"></div>
+      <label for="record-notes">Note</label><textarea class="field" id="record-notes" rows="3" maxlength="5000"></textarea>
+    </div>
+    <footer>
+      <button type="button" class="btn" id="record-refresh" title="Get the latest details from AniList">UPDATE DETAILS</button>
+      <button type="button" class="btn" id="record-remove">REMOVE FROM SHELF</button>
+    </footer>
+  </form>
+
+  <div id="songs" class="pop box outlined" role="dialog" aria-modal="true" aria-labelledby="songs-title" hidden>
+    <header>
+      <h2 data-silver="15" id="songs-title">Playlist</h2>
+      <button class="btn" id="playlist-mode"></button>
+      <button class="btn" id="playlist-toggle"></button>
+      <button class="btn" id="playlist-close">CLOSE</button>
+    </header>
+    <ul id="song-list" class="list" role="radiogroup" aria-label="Song"></ul>
+    <label>Music volume<input id="playlist-volume" data-slider="musicVolume" type="range" min="0" max="100"></label>
+  </div>
+
+  <div id="wallpapers" class="pop box outlined" role="dialog" aria-modal="true" aria-labelledby="wallpapers-title" hidden>
+    <header><h2 data-silver="15" id="wallpapers-title">Wallpaper</h2><button class="btn" id="wallpapers-close">CLOSE</button></header>
+    <ul id="wallpaper-list" class="list"></ul>
+  </div>
+
+  <div id="loading" hidden>
+    <div class="box outlined" role="status">
+      <div data-silver="20">Now loading</div>
+      <p id="loading-name"></p>
+      <span class="loading-bar"><i></i></span>
+      <p id="loading-note"></p>
+      <button class="btn" id="loading-cancel">CANCEL</button>
+    </div>
+  </div>
+
+  <div id="message" class="pop box outlined" role="alertdialog" aria-labelledby="message-text" hidden>
+    <p id="message-text"></p>
+    <button class="btn" id="message-ok">OK</button>
+  </div>
+
+  <button id="start" aria-label="Press the power button">
+    <canvas id="start-glass"></canvas>
+    <span class="power"><i class="icon" data-icon="power"></i>Press the power button</span>
+    <span class="logo" data-silver="50">Manga Shelf</span>
+  </button>
+  <noscript>Manga Shelf needs JavaScript.</noscript>
+</body>
+</html>

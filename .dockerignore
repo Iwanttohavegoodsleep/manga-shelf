@@ -1,0 +1,9 @@
+.git
+.github
+**/bin
+**/obj
+data
+docs
+tests
+deploy
+*.md
