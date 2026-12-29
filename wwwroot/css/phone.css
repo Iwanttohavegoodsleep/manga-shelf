@@ -1,0 +1,56 @@
+/* Phones: one tall column instead of the player. */
+
+.tall #player {
+  width: var(--width);
+  height: var(--height);
+  background: linear-gradient(var(--light), var(--middle) 12%, var(--dark));
+}
+.tall :is(#body, #bars, #title-bar, #menu small, #menu .icon) { display: none; }
+
+.tall #menu { left: 2px; right: 2px; top: 2px; grid-template-columns: repeat(5, 1fr); gap: 1px; width: auto; }
+.tall #menu button { height: 22px; padding: 0; font: 10px/22px Pixel10; text-align: center; border: 0; }
+.tall #screen { left: 0; top: 26px; width: var(--width); height: calc(var(--height) - 68px); }
+
+.tall #deck { left: 5px; top: calc(var(--height) - 41px); gap: 6px; width: calc(var(--width) - 10px); }
+.tall :is(#volume-box, .deck-buttons, #time) { display: none; }
+.tall #song { grid-template-columns: 1fr; }
+.tall #seek { width: calc(var(--width) - 128px); }
+
+.tall #choices { top: auto; bottom: 140px; width: 248px; }
+.tall #talk { left: 6px; right: 6px; bottom: 7px; height: 112px; padding: 14px 10px 0; }
+.tall #line {
+  height: 70px;
+  font: 12px/14px Pixel12;
+  letter-spacing: 0;
+  text-shadow: 1px 0 #0a1450, -1px 0 #0a1450, 0 1px #0a1450, 1px 1px #0a1450;
+}
+.tall #more { right: 8px; }
+.tall #quick { left: 5px; right: 5px; gap: 3px; }
+
+.tall .head { flex-wrap: wrap; gap: 4px; height: auto; padding: 5px 6px; }
+.tall .head h2 { flex-basis: 100%; }
+.tall .head .btn { padding: 1px 4px; }
+.tall .body { inset: 28px 0 0; padding: 8px; }
+.tall .row { flex-wrap: wrap; }
+
+.tall #slots {
+  left: 4px;
+  right: 4px;
+  top: 58px;
+  grid-template-columns: repeat(3, 77px);
+  gap: 7px 0;
+  justify-content: space-evenly;
+  width: auto;
+}
+.tall #details { left: 8px; right: 8px; top: auto; bottom: 30px; width: auto; height: 66px; padding: 7px; }
+.tall #details h3 { padding-right: 42px; -webkit-line-clamp: 1; }
+.tall #details :is(.about, .by) { display: none; }
+.tall #details dl { grid-template-columns: auto 1fr auto 1fr auto 1fr; margin: 4px 0; }
+.tall #edit-selected { left: auto; right: 7px; top: 6px; bottom: auto; }
+.tall #pager { left: 6px; right: 6px; bottom: 6px; width: auto; }
+.tall #pager select { width: 72px; }
+.tall #pages { gap: 5px; }
+
+.tall #settings { grid-template-columns: 1fr; gap: 4px; }
+.tall #settings > div { margin-bottom: 4px; }
+.tall #record .fields { grid-template-columns: 1fr; gap: 5px; }

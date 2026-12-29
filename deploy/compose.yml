@@ -1,0 +1,84 @@
+# Manga Shelf on a private server, next to an existing Suwayomi.
+# Settings come from .env beside this file: see example.env.
+name: manga-shelf
+
+x-app: &app
+  image: manga-shelf
+  user: "${APP_USER:-1000:1000}"
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 640m
+  logging:
+    options: { max-size: "10m", max-file: "3" }
+
+x-settings: &settings
+  Suwayomi__Url: ${SUWAYOMI_URL:-http://suwayomi:4567}
+  Suwayomi__User: ${SUWAYOMI_USER}
+  Suwayomi__Password: ${SUWAYOMI_PASSWORD}
+
+services:
+  # The owner's shelf. It has no login, so BIND must be an address only the owner can reach.
+  shelf:
+    <<: *app
+    build: ..
+    environment:
+      <<: *settings
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "false"
+      # Refusing other names stops websites from reaching the shelf through the owner's browser.
+      AllowedHosts: ${HOSTS}
+    volumes: ["./data:/data"]
+    ports: ["${BIND}:8080"]
+    networks: [suwayomi]
+    restart: unless-stopped
+
+  # For friends, only while share.sh has it on. A separate copy without access to the owner's shelf.
+  guests:
+    <<: *app
+    profiles: [share]
+    # Stops by itself when the time is up, whatever happens to the script.
+    entrypoint: ["timeout", "${SHARE_SECONDS:-60}", "dotnet", "MangaShelf.dll"]
+    environment:
+      <<: *settings
+      GuestMode: "true"
+      AllowedHosts: "*.trycloudflare.com;${PUBLIC_HOST:-localhost}"
+    volumes: ["./guest-data:/data", "./data/music:/data/music:ro"]
+    networks: [suwayomi, share]
+    restart: "no"
+
+  # The other way in: a random address, for "share.sh on 3 random".
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [share]
+    command: tunnel --no-autoupdate --url http://guests:8080
+    networks: [share]
+    mem_limit: 128m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  # A fixed public address through Tailscale Funnel. Tagged, so it can't open the owner's other devices.
+  public:
+    image: tailscale/tailscale:stable
+    profiles: [share]
+    user: "${APP_USER:-1000:1000}"
+    environment:
+      TS_HOSTNAME: manga-shelf
+      TS_EXTRA_ARGS: --advertise-tags=tag:public
+      TS_STATE_DIR: /state
+      TS_USERSPACE: "true"
+      TS_AUTH_ONCE: "true"
+      TS_SERVE_CONFIG: /config/funnel.json
+    volumes: ["./tailscale-state:/state", "./funnel:/config:ro"]
+    networks: [share]
+    mem_limit: 256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+networks:
+  suwayomi:
+    external: true
+    name: ${SUWAYOMI_NETWORK:-suwayomi_default}
+  share:

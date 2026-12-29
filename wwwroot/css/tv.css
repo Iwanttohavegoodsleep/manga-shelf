@@ -1,0 +1,24 @@
+/* The whole site on an old tube TV: soft edges, strong colours, faint lines and dark corners. */
+
+.tv-all :is(#wallpaper, #player, .pop, #loading .box, #restore) {
+  filter: blur(.24px) saturate(1.16) contrast(1.06) brightness(1.02);
+}
+.tv-all #wallpaper { filter: blur(calc(.3px * var(--scale))) saturate(1.16) contrast(1.06); }
+
+/* The glass in front of everything. Clicks go straight through. */
+.tv-all::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(#0000 0 calc(1px * var(--scale)),
+      #00041c38 calc(1px * var(--scale)) calc(2px * var(--scale))),
+    radial-gradient(115% 115% at 50% 50%, #0000 58%, #00041c8c);
+  box-shadow: inset 0 0 calc(14px * var(--scale)) #00041c99;
+}
+
+/* Manga pages stay clean and sharp for reading. */
+.tv-all:has(#reader:not([hidden]))::after { display: none; }
+.tv-all:has(#reader:not([hidden])) .pop { filter: none; }
