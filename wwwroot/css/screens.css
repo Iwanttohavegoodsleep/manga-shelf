@@ -180,7 +180,17 @@
     radial-gradient(120% 110% at 50% 45%, #0000 55%, #00041c70);
 }
 
-#details { position: absolute; right: 11px; top: 43px; width: 115px; height: 262px; padding: 9px; }
+#details {
+  position: absolute;
+  right: 11px;
+  top: 43px;
+  display: flex;
+  flex-direction: column;
+  width: 115px;
+  height: 262px;
+  padding: 9px;
+}
+#details > * { flex: none; }
 #details h3 {
   display: -webkit-box;
   margin: 0 0 2px;
@@ -195,15 +205,18 @@
 #details dt { color: #b9ceff; }
 #details dd { text-align: right; }
 #details .about {
-  display: -webkit-box;
-  margin-top: 8px;
-  padding-top: 7px;
-  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  margin: 8px -4px 7px 0;
+  padding: 7px 4px 0 0;
+  overflow: hidden auto;
+  overflow-wrap: break-word;
+  white-space: pre-line;
   border-top: 1px dotted #a9c8ff;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 7;
+  scrollbar-width: thin;
 }
-#edit-selected { position: absolute; left: 8px; right: 8px; bottom: 8px; }
+#details .about::-webkit-scrollbar { width: 7px; }
+#details .about::-webkit-scrollbar-button { display: none; }
 
 #pager {
   position: absolute;

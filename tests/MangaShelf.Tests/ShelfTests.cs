@@ -77,7 +77,7 @@ public sealed class ShelfTests : IDisposable
         var first = await _me.SendAsync(HttpMethod.Post, "/shelf", new { sourceIds = new[] { 15 } });
         var second = await _me.SendAsync(HttpMethod.Post, "/shelf", new { sourceIds = new[] { 15 } });
 
-        Assert.Equal(("Only Here", "New Author", "A story"), (first.Text("title"), first.Text("authors"), first.Text("description")));
+        Assert.Equal(("Only Here", "New Author, New Artist", "A story"), (first.Text("title"), first.Text("authors"), first.Text("description")));
         Assert.Equal(first.Int("id"), second.Int("id"));
     }
 

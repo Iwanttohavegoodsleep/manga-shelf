@@ -90,12 +90,12 @@ export function select(index) {
   $("details").hidden = !manga;
   if (!manga) return;
   $("details").innerHTML = `
-    <h3>${escapeHtml(manga.title)}</h3><p class="by">${escapeHtml(manga.authors)}</p>
+    <h3>${escapeHtml(manga.title)}</h3><p class="by">${escapeHtml([...new Set(manga.authors.split(", "))].join(", "))}</p>
     <dl><dt>Status</dt><dd>${manga.readingStatus}</dd>
       <dt>Place</dt><dd>${manga.chaptersRead || "-"}${manga.chapters ? ` / ${manga.chapters}` : ""}</dd>
       <dt>Score</dt><dd>${manga.myScore ? `★ ${manga.myScore}` : "-"}</dd></dl>
     ${bar(percentRead(manga))}
-    <p class="about">${escapeHtml(manga.notes || manga.description)}</p>
+    <p class="about" tabindex="0">${escapeHtml(manga.notes || manga.description)}</p>
     <button class="btn" id="edit-selected">EDIT</button>`;
 }
 

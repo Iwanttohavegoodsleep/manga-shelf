@@ -29,7 +29,7 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 <img src="docs/screenshots/story.png" alt="The story screen for Chobits, offering to read chapter 13" width="850">
 
-**The reader goes from right to left**, with two pages on a wide screen and one on a phone.
+**Read the way you like:** two pages like a book, one page, or the whole chapter as one long strip you scroll through.
 
 <img src="docs/screenshots/reader.png" alt="Two pages of Nana side by side in the reader" width="850">
 
@@ -51,7 +51,7 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 - **Tracks your reading:** status, chapters read, your score and a note. Filter by status and genre, and sort four ways.
 - **Finds manga** on AniList and in every reading source at once.
-- **Reads chapters** with page turns, zoom and autoplay, and opens at the page where you stopped.
+- **Reads chapters** in three layouts, with zoom that stays when you turn the page, autoplay, and your place saved as you read.
 - **Saves chapters:** one as CBZ, several as a ZIP, or kept on the server.
 - **Plays music** while you read, with a playlist and a moving equaliser.
 - **Shares with friends** through a link that switches itself off. Each friend gets a private shelf.

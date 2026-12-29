@@ -111,8 +111,8 @@ function drawSaves() {
     <small>${item.chapters} ${item.chapters === 1 ? "chapter" : "chapters"}, ${sizeLabel(item.bytes)}</small></span>
     <button class="btn" data-delete-files="${item.mangaId}">DELETE</button></div>`);
   $("saves").innerHTML = `
-    ${jobs.join("") || `<p class="empty outlined">Nothing is being saved. Press SAVE on the story screen or in the
-      reader to put a chapter on your PC.</p>`}
+    ${jobs.join("") || `<p class="empty outlined">Nothing is being downloaded. Press DOWNLOAD on the story screen or
+      in the reader to get a chapter.</p>`}
     <h3 class="outlined">On the server <small>${sizeLabel(status.freeBytes)} left</small></h3>
     ${library.join("") || '<p class="empty outlined">No chapters here yet. They open even when a source is down.</p>'}`;
 }

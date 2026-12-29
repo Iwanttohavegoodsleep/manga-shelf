@@ -1,6 +1,7 @@
 /** Zooming into a page with the wheel, by pinching or with keys, and dragging it around. */
 import { $ } from "./dom.js";
 import { hideHint, isPageTurning, turnPage } from "./reader.js";
+import { isStrip, nextStripZoom, resetStripZoom, stripZoomBy } from "./strip.js";
 
 const MAX = 5;
 const SWIPE = 40;
@@ -11,9 +12,23 @@ const stage = $("reader-stage");
 const book = $("book");
 
 export const isZoomed = () => zoom.scale > 1;
-export const resetZoom = () => zoomTo(1);
-export const toggleZoom = () => zoomInMiddle(isZoomed() ? 1 : 2);
-export const zoomBy = (factor) => zoomInMiddle(zoom.scale * factor);
+export const resetZoom = () => (isStrip() ? resetStripZoom() : zoomTo(1));
+export const toggleZoom = () => (isStrip() ? nextStripZoom() : zoomInMiddle(isZoomed() ? 1 : 2));
+export const zoomBy = (factor) => (isStrip() ? stripZoomBy(factor) : zoomInMiddle(zoom.scale * factor));
+
+/** Keeps the zoom on a new page and moves to where its reading starts: the top right. */
+export function showZoomStart() {
+  zoom.x = -Infinity;
+  zoom.y = Infinity;
+  draw();
+}
+
+/** Where the paper starts and ends in the book. A cover or a last page fills only one half. */
+function paper() {
+  const pages = [...book.querySelectorAll(".page:not(.none)")].filter((page) => page.offsetWidth);
+  const start = Math.min(...pages.map((page) => page.offsetLeft));
+  return { start, width: Math.max(...pages.map((page) => page.offsetLeft + page.offsetWidth)) - start };
+}
 
 function zoomInMiddle(scale) {
   const area = stage.getBoundingClientRect();
@@ -39,17 +54,18 @@ function zoomTo(scale, x, y) {
   draw();
 }
 
-/** Keeps the page inside the window: no empty borders while it is larger than the window. */
+/** Centres the paper while it fits in the window. Once it is larger, its edges stay outside the window. */
 function limit(home, size, room, move) {
   const space = room - size;
-  return Math.min(Math.max(home + move, Math.min(0, space)), Math.max(0, space)) - home;
+  return space >= 0 ? space / 2 - home : Math.min(Math.max(home + move, space), 0) - home;
 }
 
 function draw() {
   if (isZoomed()) {
     const area = book.getBoundingClientRect();
     const room = stage.getBoundingClientRect();
-    zoom.x = limit(area.left - drawn.x - room.left, book.offsetWidth * zoom.scale, room.width, zoom.x);
+    const { start, width } = paper();
+    zoom.x = limit(area.left - drawn.x - room.left + start * zoom.scale, width * zoom.scale, room.width, zoom.x);
     zoom.y = limit(area.top - drawn.y - room.top, book.offsetHeight * zoom.scale, room.height, zoom.y);
   } else {
     zoom.x = zoom.y = 0;

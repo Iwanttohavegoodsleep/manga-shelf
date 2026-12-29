@@ -25,13 +25,17 @@ export const settings = {
   musicVolume: 70,
   soundVolume: 80,
   volume: 70,
-  onePage: false,
+  /** How the reader shows pages: "one", "two" or "strip". */
+  layout: "two",
+  stripZoom: 1,
   knowsReader: false,
   ...stored.settings,
 };
 
 if (settings.tvLines === false) settings.tvLook = "off"; // It was only on or off up to version 3.1.
 delete settings.tvLines;
+if (settings.onePage) settings.layout = "one"; // It was only on or off up to version 3.2.
+delete settings.onePage;
 if (settings.song === "Auto") Object.assign(settings, { song: "", playMode: "one" }); // Up to version 3.0.
 
 export const state = {

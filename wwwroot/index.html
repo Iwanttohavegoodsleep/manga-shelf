@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>Manga Shelf</title>
   <meta name="description" content="A manga tracker and reader that looks like a visual novel from 2002.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -64,7 +64,7 @@
           <p id="line" class="outlined"></p>
           <i id="more" class="icon" data-icon="gem"></i>
           <div id="quick">
-            <button class="btn" id="quick-save" title="Save the next chapter to your PC">SAVE</button>
+            <button class="btn" id="quick-download" title="Download the next chapter">DOWNLOAD</button>
             <button class="btn" data-screen="library" title="Open the library">LOAD</button>
             <button class="btn" id="quick-skip" title="Next manga">SKIP</button>
             <button class="btn" id="quick-log" title="The story so far">LOG</button>
@@ -149,17 +149,20 @@
       <button class="btn" id="reader-chapters">CHAPTERS</button>
       <button class="btn" id="reader-songs">SONGS</button>
       <button class="btn" id="reader-auto" aria-pressed="false" title="Turn the pages by itself">AUTO</button>
-      <button class="btn" id="reader-pages">1 PAGE</button>
+      <button class="btn" id="reader-pages" title="Change the layout: one page, two pages or scrolling">2 PAGES</button>
       <button class="btn" id="reader-zoom" aria-pressed="false">ZOOM</button>
-      <button class="btn" id="reader-save" title="Save this chapter to your PC">SAVE</button>
+      <button class="btn" id="reader-save" title="Save your place">SAVE</button>
+      <button class="btn" id="reader-download" title="Download this chapter">DOWNLOAD</button>
       <button class="btn" id="reader-close">CLOSE</button>
     </header>
     <div id="reader-stage" tabindex="-1">
       <div id="book"><div class="page" id="page-left"></div><div class="page" id="page-right"></div></div>
     </div>
+    <div id="strip" tabindex="-1" hidden><div id="strip-pages"></div></div>
     <button class="key side next" data-turn="1" aria-label="Next page"><i class="icon" data-icon="left"></i></button>
     <button class="key side previous" data-turn="-1" aria-label="Previous page"><i class="icon" data-icon="right"></i></button>
-    <p id="reader-hint" class="box outlined" hidden>Manga reads from right to left. Press the left side for the next page. <span id="zoom-hint"></span></p>
+    <p id="reader-hint" class="box outlined" hidden></p>
+    <p id="reader-note" class="box outlined" role="status" hidden></p>
     <div id="chapter-end" class="box outlined" hidden></div>
     <footer>
       <div id="page-status" role="status"></div>
@@ -186,7 +189,7 @@
       <ul id="chapter-list" class="list"></ul>
       <footer>
         <span id="chapter-tools">
-          <button class="btn" id="save-several">SAVE SEVERAL</button>
+          <button class="btn" id="save-several">DOWNLOAD SEVERAL</button>
           <button class="btn" id="add-files" title="Add your own CBZ files">ADD MY FILES</button>
           <input id="file-picker" type="file" accept=".cbz,.zip" multiple hidden>
         </span>
@@ -198,9 +201,9 @@
         <label>From chapter<input class="field" id="save-from" inputmode="decimal" autocomplete="off" maxlength="6"></label>
         <label>to<input class="field" id="save-to" inputmode="decimal" autocomplete="off" maxlength="6"></label>
       </div>
-      <p>To this PC, they arrive as one ZIP with a CBZ file for each chapter. On the server, they open here even when the source is down.</p>
+      <p>On this device, they arrive as one ZIP with a CBZ file for each chapter. On the server, they open here even when the source is down.</p>
       <footer>
-        <button class="btn" id="save-to-pc">TO THIS PC</button>
+        <button class="btn" id="save-to-pc">TO THIS DEVICE</button>
         <button class="btn" id="save-on-server">ON THE SERVER</button>
         <button class="btn" id="save-back">BACK</button>
       </footer>

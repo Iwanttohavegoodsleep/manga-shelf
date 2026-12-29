@@ -27,9 +27,10 @@ import {
   showSaveSeveral, turnAround,
 } from "./chapters.js";
 import {
-  cancelLoading, finishAndClose, goToPage, isPageTurning, isReading, layOut, leaveReader, closeReader, readAgain,
-  readingChapter, readNext, savePlaceNow, toggleAuto, togglePages, turnPage,
+  cancelLoading, closeReader, finishAndClose, focusPages, goToPage, isPageTurning, isReading, leaveReader, nextLayout,
+  readAgain, readingChapter, readNext, refit, savePlace, savePlaceNow, toggleAuto, turnPage,
 } from "./reader.js";
+import { isStrip, scrollStrip } from "./strip.js";
 import { resetZoom, toggleZoom, zoomBy } from "./zoom.js";
 
 // Screens.
@@ -116,19 +117,19 @@ async function changeWholeShelf(button, path) {
   }
 }
 
-async function saveNextChapter() {
+async function downloadNextChapter() {
   const manga = state.current;
   const chapter = nextChapter(manga) ?? openChapters(manga)[0];
   if (!chapter) {
-    say(chaptersOf(manga) ? "There is no chapter to save." : "I'm still looking for the chapters. One moment.");
+    say(chaptersOf(manga) ? "There is no chapter to download." : "I'm still looking for the chapters. One moment.");
   } else if (await saveChapters(manga, [chapter])) {
-    say("Saving this chapter to your PC. You can keep reading.");
+    say("Downloading this chapter. You can keep reading.");
   }
 }
 
-async function saveOpenChapter() {
+async function downloadOpenChapter() {
   if (await saveChapters(state.current, [readingChapter()])) {
-    tell("Saving this chapter to your PC. You can keep reading.");
+    tell("Downloading this chapter. You can keep reading.");
   }
 }
 
@@ -197,7 +198,7 @@ function toggleFullScreen() {
 
 function closeMessage() {
   $("message").hidden = true;
-  if (isReading()) focusQuietly($("reader-stage"));
+  if (isReading()) focusPages();
 }
 
 // Buttons, by ID and by data attribute.
@@ -212,7 +213,7 @@ const buttons = {
   read,
   "choose-chapter": () => openChapterList(state.current),
   "tell-story": tellStory,
-  "quick-save": saveNextChapter,
+  "quick-download": downloadNextChapter,
   "quick-skip": skipManga,
   "quick-log": tellStory,
   "quick-note": () => openRecord(state.current),
@@ -250,9 +251,10 @@ const buttons = {
 
   "reader-chapters": () => openChapterList(state.current),
   "reader-auto": toggleAuto,
-  "reader-pages": togglePages,
+  "reader-pages": nextLayout,
   "reader-zoom": toggleZoom,
-  "reader-save": saveOpenChapter,
+  "reader-save": savePlace,
+  "reader-download": downloadOpenChapter,
   "reader-close": () => closeReader(),
   "read-next": readNext,
   "finish-close": finishAndClose,
@@ -298,6 +300,9 @@ const BACK_BUTTONS = new Set([
   "reader-close", "message-ok", "playlist-close", "chapters-close", "wallpapers-close", "loading-cancel",
   "record-close", "save-back",
 ]);
+const READER_TOOLS = new Set([
+  "reader-music", "reader-auto", "reader-pages", "reader-zoom", "reader-save", "reader-download",
+]);
 const PAGE_ACTIONS = ["turn", "page", "filter", "chapterStep"];
 
 document.addEventListener("click", (event) => {
@@ -333,6 +338,8 @@ document.addEventListener("click", (event) => {
     if (Object.hasOwn(dataButtons, name)) dataButtons[name](value, button);
   }
   if (Object.hasOwn(buttons, id)) buttons[id](button);
+  // After a click, the space bar should move through the pages instead of pressing the same button again.
+  if (event.detail && READER_TOOLS.has(id)) focusPages();
 });
 
 document.addEventListener("pointerover", (event) => {
@@ -430,6 +437,8 @@ const READER_KEYS = {
   ArrowLeft: () => turnPage(1),
   PageDown: () => turnPage(1),
   ArrowRight: () => turnPage(-1),
+  ArrowDown: () => isStrip() && scrollStrip(1, 0.2),
+  ArrowUp: () => isStrip() && scrollStrip(-1, 0.2),
   PageUp: () => turnPage(-1),
   z: toggleZoom,
   "+": () => zoomBy(1.25),
@@ -506,7 +515,7 @@ addEventListener("resize", () => {
   if (state.screen === "library" && !$("player").hidden) drawLibrary();
   if (isReading() && !isPageTurning()) {
     drawReaderBackground();
-    layOut();
+    refit();
   }
 });
 addEventListener("pagehide", savePlaceNow);
@@ -531,7 +540,7 @@ async function begin() {
     state.isGuest = app.isGuest;
     state.canRead = app.canRead;
     setSongs(app.songs);
-    $("quick-save").hidden = $("reader-save").hidden = app.isGuest;
+    $("quick-download").hidden = $("reader-download").hidden = app.isGuest;
     $("edition").textContent = app.isGuest ? "Guest shelf: only you see your changes" : "Version 3";
     updateMusic();
     if (state.screen !== "title") showScreen(state.screen);

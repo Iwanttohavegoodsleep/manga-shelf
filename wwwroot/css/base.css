@@ -17,6 +17,7 @@
 body, h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhones enlarge some text otherwise. */
 html, body {
   height: 100%;
   overflow: hidden;
@@ -80,7 +81,7 @@ canvas, .px { image-rendering: pixelated; }
   border-color: #eef4ff #0a1450 #0a1450 #eef4ff;
   outline: 1px solid #02062a;
 }
-.btn:hover { background: linear-gradient(#ffc0d8 0 4px, #ec78a4 4px 8px, #c43a74 8px); }
+@media (hover: hover) { .btn:hover { background: linear-gradient(#ffc0d8 0 4px, #ec78a4 4px 8px, #c43a74 8px); } } /* Phones would keep it after a tap. */
 .btn:active { border-color: #0a1450 #eef4ff #eef4ff #0a1450; }
 .btn:focus-visible { outline: 1px dotted #ffe27a; }
 .btn[aria-pressed=true] { background: linear-gradient(#ffd8a8 0 4px, #f0a058 4px 8px, #cc6c24 8px); }
@@ -100,7 +101,7 @@ canvas, .px { image-rendering: pixelated; }
   border-color: #fff #0a1238 #0a1238 #fff;
   box-shadow: 0 0 0 1px #01030f;
 }
-.key:hover { filter: brightness(1.25); }
+@media (hover: hover) { .key:hover { filter: brightness(1.25); } }
 .key:active { border-color: #0a1238 #fff #fff #0a1238; }
 .key .icon { width: 15px; height: 15px; }
 .key .when-off, .key[aria-pressed=false] .when-on { display: none; }

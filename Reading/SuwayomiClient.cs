@@ -86,7 +86,10 @@ public class SuwayomiClient
             "mutation ($input: FetchMangaInput!) { fetchManga(input: $input) { manga { author artist description } } }",
             new { input = new { id } }, cancel);
         var manga = data.GetProperty("fetchManga").GetProperty("manga");
-        var names = new[] { Text(manga, "author"), Text(manga, "artist") }.Where(name => name != "").Distinct();
+        // Both fields can list several people, and often the same ones in another order.
+        var names = $"{Text(manga, "author")},{Text(manga, "artist")}"
+            .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+            .Distinct(StringComparer.OrdinalIgnoreCase);
         return (string.Join(", ", names), Text(manga, "description"));
     }
 

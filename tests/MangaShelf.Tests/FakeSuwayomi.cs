@@ -19,7 +19,7 @@ public class FakeSuwayomi : HttpMessageHandler
         (12, "Shop", "Attack on Titan", "Hajime Isayama", ["Chapter 1", Lock + "Chapter 2", Lock + "Chapter 3", Lock + "Chapter 4"]),
         (13, "Blocked", "Attack on Titan", "Hajime Isayama", ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5"]),
         (14, "Free", "Attack on Titan (Fan Colored)", "Someone Else", ["Chapter 1"]),
-        (15, "Free", "Only Here", "New Author", ["Oneshot"]),
+        (15, "Free", "Only Here", "New Author, New Artist", ["Oneshot"]),
         (16, "Free", "Taken down", "Hajime Isayama", [])
     ];
 
@@ -88,7 +88,7 @@ public class FakeSuwayomi : HttpMessageHandler
         if (query.Contains("fetchManga("))
         {
             var manga = Find(input.GetProperty("id").GetInt32());
-            return new { fetchManga = new { manga = new { author = manga.Author, artist = manga.Author, description = "**A** story" } } };
+            return new { fetchManga = new { manga = new { author = manga.Author, artist = string.Join(", ", manga.Author.Split(", ").Reverse()), description = "**A** story" } } };
         }
 
         if (query.Contains("fetchChapters("))

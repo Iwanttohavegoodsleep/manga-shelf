@@ -3,7 +3,7 @@ import { $, api, escapeHtml, focusQuietly, tell } from "./dom.js";
 import { state } from "./state.js";
 import { centreInList } from "./music.js";
 import { chaptersOf, countLabel, forgetChapters, loadChapters, nextChapter, openChapters, setSource } from "./manga.js";
-import { isReading, openReader, readingChapter } from "./reader.js";
+import { focusPages, isReading, openReader, readingChapter } from "./reader.js";
 import { connect } from "./story.js";
 import { saveChapters } from "./saves.js";
 
@@ -36,7 +36,8 @@ async function reload() {
 export function closeChapterList() {
   $("chapters").hidden = true;
   const isUseful = openedFrom?.isConnected && openedFrom !== document.body;
-  focusQuietly(isUseful ? openedFrom : isReading() ? $("reader-stage") : $("choose-chapter"));
+  if (!isUseful && isReading()) focusPages();
+  else focusQuietly(isUseful ? openedFrom : $("choose-chapter"));
 }
 
 export function turnAround() {
@@ -77,7 +78,7 @@ function drawChapter(chapter, index, now, isPreview) {
     : isRead ? "Read"
     : isPreview ? "Preview" : "";
   const save = state.isGuest ? "" : `<button class="btn" data-save-chapter="${index}"
-    aria-label="Save ${escapeHtml(chapter.name)} to your PC">SAVE</button>`;
+    aria-label="Download ${escapeHtml(chapter.name)} to this device">DOWNLOAD</button>`;
   return `<li><button data-chapter="${index}"${isNow ? ' aria-current="true"' : ""}>
     <b>${mark}</b><span>${escapeHtml(chapter.name)}</span><small>${note}</small></button>${save}</li>`;
 }
@@ -98,7 +99,7 @@ export function pickChapter(index, showStory) {
   const chapter = chaptersOf(manga).chapters[index];
   $("chapters").hidden = true;
   if (isReading() && chapter.key === readingChapter().key) {
-    focusQuietly($("reader-stage"));
+    focusPages();
     return;
   }
   if (manga !== state.current || state.screen !== "story") showStory(manga);
@@ -107,10 +108,10 @@ export function pickChapter(index, showStory) {
 
 export async function saveOne(button) {
   button.disabled = true;
-  button.textContent = "SAVING";
+  button.textContent = "WAIT...";
   if (!await saveChapters(manga, [chaptersOf(manga).chapters[button.dataset.saveChapter]])) {
     button.disabled = false;
-    button.textContent = "SAVE";
+    button.textContent = "DOWNLOAD";
   }
 }
 

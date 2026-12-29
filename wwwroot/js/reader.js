@@ -1,4 +1,4 @@
-/** The reader: right to left, two pages on wide screens and one on phones. */
+/** The reader: one page, two pages like a book, or one long strip to scroll through. */
 import { $, api, calm, escapeHtml, focusQuietly, tell } from "./dom.js";
 import { settings, state, savePreferences } from "./state.js";
 import { silverText } from "./pixels.js";
@@ -6,11 +6,14 @@ import { play, playPageTurn } from "./sounds.js";
 import { drawReaderBackground } from "./player.js";
 import { chapterAfter, chapterLabel, chaptersOf, updateManga } from "./manga.js";
 import { drawChoices, say, showChapterDone } from "./story.js";
-import { isZoomed, resetZoom } from "./zoom.js";
+import { fillPage } from "./pages.js";
+import { closeStrip, isStrip, openStrip, resizeStrip, scrollStrip, scrollToPage, setDrift, showStripZoom } from "./strip.js";
+import { isZoomed, showZoomStart } from "./zoom.js";
 
 const PAGE_SHAPE = 1.45; // Height of a manga page compared with its width.
 const FIRST_PAGE_TIME = 25_000;
 const AUTO_TIME = { one: 8000, two: 14_000 };
+const LAYOUT_NAMES = { one: "1 PAGE", two: "2 PAGES", strip: "SCROLL" };
 
 let manga;
 let chapter;
@@ -23,7 +26,11 @@ let autoTimer = 0;
 export const isReading = () => !$("reader").hidden;
 export const readingChapter = () => chapter;
 export const isPageTurning = () => isTurning;
-const isAtEnd = () => !$("chapter-end").hidden;
+/** Whether the end window covers the pages. In the strip it is just the last thing on the paper. */
+const isAtEnd = () => !isStrip() && !$("chapter-end").hidden;
+/** Two pages need a wide window. */
+const canBeDouble = () => innerWidth > 760 && innerWidth > innerHeight * 1.05;
+export const focusPages = () => focusQuietly($(isStrip() ? "strip" : "reader-stage"));
 
 const pageUrl = (key, number) => `/api/chapters/${key}/pages/${number}`;
 
@@ -59,7 +66,7 @@ export function cancelLoading() {
   hideLoading();
   if (isReading()) {
     if (shownPages().at(-1) >= pageCount) showEnd();
-    else focusQuietly($("reader-stage"));
+    else focusPages();
   } else {
     $("player").inert = false;
     say("Stopped. What will you do?");
@@ -115,16 +122,18 @@ export async function openReader(nextManga, nextChapter) {
   $("reader-source").textContent = chapter.isSaved ? "From your server" : source ? `Source: ${source}` : "";
   drawReaderBackground();
   layOut();
-  focusQuietly($("reader-stage"));
+  focusPages();
   if (!settings.knowsReader) showHint();
 }
 
 function showHint() {
   settings.knowsReader = true;
   savePreferences();
-  $("zoom-hint").textContent = matchMedia("(pointer: coarse)").matches
-    ? "Pinch to zoom in."
-    : "Scroll to zoom in, then drag to move.";
+  const isTouch = matchMedia("(pointer: coarse)").matches;
+  $("reader-hint").textContent = isStrip()
+    ? `Scroll down to read on. ${isTouch ? "Pinch" : "Hold Ctrl and scroll"} to change the size.`
+    : `Manga reads from right to left. Press the left side for the next page. ${isTouch
+      ? "Pinch to zoom in." : "Scroll to zoom in, then drag to move."} The page button has a layout for scrolling.`;
   $("reader-hint").hidden = false;
   setTimeout(hideHint, 4500);
 }
@@ -170,6 +179,31 @@ export function savePlaceNow() {
   }).catch(() => {}); // The next page turn tries again.
 }
 
+/** The SAVE button: keeps the place right now and says so. */
+export async function savePlace() {
+  clearTimeout(placeTimer);
+  placeTimer = 0;
+  const done = `Place saved: ${chapterLabel(chapter)}, page ${page}.`;
+  showNote("Saving your place..."); // Pages that are still loading can hold it up for a moment.
+  try {
+    await api(`/shelf/${manga.id}/place`, { method: "PUT", body: { key: chapter.key, page } });
+    showNote(done);
+  } catch (error) {
+    $("reader-note").hidden = true;
+    tell(`Your place wasn't saved. ${error.message}`);
+  }
+}
+
+let noteTimer;
+
+function showNote(text) {
+  hideHint();
+  $("reader-note").textContent = text;
+  $("reader-note").hidden = false;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => ($("reader-note").hidden = true), 2200);
+}
+
 async function finishChapter() {
   const next = chapterAfter(manga, chapter);
   clearTimeout(placeTimer);
@@ -189,6 +223,7 @@ async function finishChapter() {
 export function closeReader(message = "Your place is saved. What will you do?") {
   savePlaceNow();
   setAuto(false);
+  closeStrip();
   $("reader").hidden = true;
   $("player").inert = false;
   drawChoices();
@@ -198,28 +233,44 @@ export function closeReader(message = "Your place is saved. What will you do?") 
 
 // Drawing the pages.
 
-function fillPage(element, number) {
+function showPage(element, number) {
   const exists = number >= 1 && number <= pageCount;
   element.classList.toggle("none", !exists);
-  element.innerHTML = exists
-    ? `<span class="wait">Loading page ${number}</span><img src="${pageUrl(chapter.key, number)}" alt="Page ${number}">`
-    : "";
-  if (!exists) return;
-  const [wait, image] = element.children;
-  let tries = 0;
-  image.addEventListener("error", () => {
-    if (++tries > 1) {
-      wait.textContent = "This page didn't load.";
-      image.remove();
-      return;
-    }
-    setTimeout(() => (image.src = `${pageUrl(chapter.key, number)}?again`), 900);
-  });
+  if (exists) fillPage(element, pageUrl(chapter.key, number), number);
+  else element.replaceChildren();
 }
 
-/** Sizes the book to the window and shows the current pages. */
+/** Shows the current pages in the chosen layout, sized to the window. */
 export function layOut() {
-  isDouble = !settings.onePage && innerWidth > 760 && innerWidth > innerHeight * 1.05;
+  const isScrolling = isStrip();
+  $("reader").classList.toggle("scrolling", isScrolling);
+  $("reader-stage").hidden = isScrolling;
+  $("reader-pages").textContent = LAYOUT_NAMES[isScrolling ? "strip" : canBeDouble() ? settings.layout : "one"];
+  // In the strip the end comes after the last page. Otherwise it is a window on top.
+  (isScrolling ? $("strip") : $("reader")).append($("chapter-end"));
+  if (isScrolling) {
+    isDouble = false;
+    openStrip({
+      count: pageCount,
+      start: page,
+      url: (number) => pageUrl(chapter.key, number),
+      whenPage: (number) => {
+        page = number;
+        hideHint();
+        pageChanged();
+      },
+    });
+    drawEnd();
+    showStripZoom();
+  } else {
+    closeStrip();
+    layOutBook();
+  }
+  pageChanged();
+}
+
+function layOutBook() {
+  isDouble = settings.layout === "two" && canBeDouble();
   if (isDouble && page > 1) page &= ~1;
   const stage = $("reader-stage");
   const width = stage.clientWidth - (innerWidth > 760 ? 150 : 12);
@@ -229,24 +280,30 @@ export function layOut() {
   book.classList.toggle("one", !isDouble);
   centreBook(pageWidth);
   if (isDouble) {
-    fillPage($("page-left"), page === 1 ? 1 : page + 1);
-    fillPage($("page-right"), page === 1 ? 0 : page);
+    showPage($("page-left"), page === 1 ? 1 : page + 1);
+    showPage($("page-right"), page === 1 ? 0 : page);
   } else {
-    fillPage($("page-left"), page);
-    fillPage($("page-right"), 0);
+    showPage($("page-left"), page);
+    showPage($("page-right"), 0);
   }
+  showZoomStart();
+  const last = shownPages().at(-1);
+  for (let number = last + 1; number <= Math.min(pageCount, last + 3); number++) fetchPage(chapter.key, number);
+}
 
-  resetZoom();
-  const shown = shownPages();
-  $("page-status").textContent = `Page ${shown.join("-")} of ${pageCount}`;
+/** Everything that follows the page being read. */
+function pageChanged() {
+  $("page-status").textContent = `Page ${shownPages().join("-")} of ${pageCount}`;
   $("page-slider").max = pageCount;
   $("page-slider").value = page;
-  $("reader-pages").textContent = settings.onePage ? "2 PAGES" : "1 PAGE";
-  for (let number = shown.at(-1) + 1; number <= Math.min(pageCount, shown.at(-1) + 3); number++) {
-    fetchPage(chapter.key, number);
-  }
   savePlaceSoon();
   warmNextChapter();
+}
+
+/** After the window changed size. */
+export function refit() {
+  if (isStrip()) resizeStrip();
+  else layOut();
 }
 
 /** A single page at the start or end sits in the middle. */
@@ -257,6 +314,12 @@ function centreBook(pageWidth) {
 
 export function goToPage(number) {
   if (isTurning) return;
+  if (isStrip()) {
+    scrollToPage(number);
+    page = number;
+    pageChanged();
+    return;
+  }
   page = number;
   $("chapter-end").hidden = true;
   playPageTurn();
@@ -267,7 +330,10 @@ export function goToPage(number) {
 export async function turnPage(direction) {
   if (isTurning) return;
   hideHint();
-  resetZoom();
+  if (isStrip()) {
+    scrollStrip(direction);
+    return;
+  }
   if (isAtEnd()) {
     if (direction < 0) $("chapter-end").hidden = true;
     return;
@@ -281,7 +347,7 @@ export async function turnPage(direction) {
 
   const next = direction > 0 ? shown.at(-1) + 1 : isDouble ? Math.max(1, shown[0] - 2) : page - 1;
   playPageTurn();
-  if (calm) {
+  if (calm || isZoomed()) {
     page = next;
     layOut();
     return;
@@ -315,13 +381,13 @@ async function flipLeaf(direction, next) {
   const [front, back] = leaf.children;
   page = next;
   if (isForward) {
-    fillPage(front, old === 1 ? 1 : old + 1);
-    fillPage(back, next);
-    fillPage($("page-left"), next + 1);
+    showPage(front, old === 1 ? 1 : old + 1);
+    showPage(back, next);
+    showPage($("page-left"), next + 1);
   } else {
-    fillPage(front, old);
-    fillPage(back, next === 1 ? 1 : next + 1);
-    fillPage($("page-right"), next === 1 ? 0 : next);
+    showPage(front, old);
+    showPage(back, next === 1 ? 1 : next + 1);
+    showPage($("page-right"), next === 1 ? 0 : next);
   }
   $("book").append(leaf);
   centreBook($("page-left").offsetWidth);
@@ -339,19 +405,23 @@ async function flipLeaf(direction, next) {
 
 function showEnd() {
   setAuto(false);
-  const next = chapterAfter(manga, chapter);
-  $("chapter-end").innerHTML = `${silverText("Chapter complete", 20)}
-    ${next ? `<button class="btn" id="read-next">Next: ${escapeHtml(chapterLabel(next))}</button>` : ""}
-    <button class="btn" id="finish-close">Save and close</button>
-    <button class="btn" id="read-again">Read it again</button>`;
-  $("chapter-end").hidden = false;
+  drawEnd();
   play("start");
   focusQuietly($("chapter-end").querySelector("button"));
 }
 
+function drawEnd() {
+  const next = chapterAfter(manga, chapter);
+  $("chapter-end").innerHTML = `${silverText("Chapter complete", 20, 226)}
+    ${next ? `<button class="btn" id="read-next">Next: ${escapeHtml(chapterLabel(next))}</button>` : ""}
+    <button class="btn" id="finish-close">Save and close</button>
+    <button class="btn" id="read-again">Read it again</button>`;
+  $("chapter-end").hidden = false;
+}
+
 export async function readNext() {
   const next = chapterAfter(manga, chapter);
-  $("chapter-end").hidden = true;
+  if (!isStrip()) $("chapter-end").hidden = true;
   await finishChapter();
   openReader(manga, next);
 }
@@ -375,17 +445,25 @@ export function leaveReader() {
   else closeReader();
 }
 
-export function togglePages() {
-  settings.onePage = !settings.onePage;
+/** Goes through the layouts. Two pages are left out where they don't fit. */
+export function nextLayout() {
+  if (isTurning) return;
+  const choices = canBeDouble() ? ["one", "two", "strip"] : ["one", "strip"];
+  setAuto(false);
+  settings.layout = choices[(choices.indexOf(settings.layout) + 1) % choices.length];
   savePreferences();
+  $("chapter-end").hidden = true;
   layOut();
 }
 
-export const toggleAuto = () => setAuto(!autoTimer);
+let isAuto = false;
+export const toggleAuto = () => setAuto(!isAuto);
 
 function setAuto(isOn) {
+  isAuto = isOn;
   clearInterval(autoTimer);
-  autoTimer = isOn
+  setDrift(isOn && isStrip());
+  autoTimer = isOn && !isStrip()
     ? setInterval(() => !document.hidden && !isAtEnd() && !isZoomed() && turnPage(1), AUTO_TIME[isDouble ? "two" : "one"])
     : 0;
   $("reader-auto").setAttribute("aria-pressed", isOn);
