@@ -23,21 +23,17 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 **Your shelf is a memory card.** Each manga has a slot with its cover and a bar for how far you are.
 
-<img src="docs/screenshots/library.png" alt="The library with Chobits, Nana, The Quintessential Quintuplets and Kobato, in front of a sunflower field" width="850">
+<img src="docs/screenshots/library.png" alt="The library with Chobits, Nana, Grand Blue Dreaming, Kobato and four more, in front of a sunflower field" width="850">
 
 **Each manga opens like a scene in a visual novel**, with its cover as the background and your next chapter as the first choice.
 
 <img src="docs/screenshots/story.png" alt="The story screen for Chobits, offering to read chapter 13" width="850">
 
-**The reader goes from right to left**, with two pages on a wide screen and one on a phone.
-
-<img src="docs/screenshots/reader.png" alt="Two pages of the Hokusai Manga side by side in the reader" width="850">
-
 **The player comes in navy, wine and black.**
 
 | Wine, with snow | Black, with petals |
 | :---: | :---: |
-| <img src="docs/screenshots/wine.png" alt="The wine-coloured player showing Nana"> | <img src="docs/screenshots/black.png" alt="The black player showing The Quintessential Quintuplets"> |
+| <img src="docs/screenshots/wine.png" alt="The wine-coloured player showing Nana"> | <img src="docs/screenshots/black.png" alt="The black player showing Grand Blue Dreaming"> |
 
 **On a phone it fills the screen.**
 
@@ -51,7 +47,7 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 - **Tracks your reading:** status, chapters read, your score and a note. Filter by status and genre, and sort four ways.
 - **Finds manga** on AniList and in every reading source at once.
-- **Reads chapters** with page turns, zoom and autoplay, and opens at the page where you stopped.
+- **Reads chapters** from right to left, two pages on a wide screen and one on a phone, with page turns, zoom and autoplay, and opens at the page where you stopped.
 - **Saves chapters:** one as CBZ, several as a ZIP, or kept on the server.
 - **Plays music** while you read, with a playlist and a moving equaliser.
 - **Shares with friends** through a link that switches itself off. Each friend gets a private shelf.
@@ -150,6 +146,5 @@ They run the whole site against a stand-in for AniList and for the manga server,
 ## Credits
 
 - Manga details and covers come from [AniList](https://anilist.co). The covers belong to their publishers.
-- The pages in the reader screenshot are from the [Hokusai Manga](https://commons.wikimedia.org/wiki/Category:Hokusai_manga_vol01), volume 1, scanned by The Met (CC0).
 - The fonts are PixelMplus, DotGothic16 and Cinzel ([licences](wwwroot/fonts/LICENSES.txt)).
 - The wallpaper photographers and their licences are in [`walls.json`](wwwroot/walls/walls.json), and in the app under Config.
