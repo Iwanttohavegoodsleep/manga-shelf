@@ -60,7 +60,7 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 <summary>Everything you can change in Config</summary>
 <br>
 
-37 wallpapers, three player colours, three sound sets, text speed, snow, rain or petals, and an old TV look with scan lines.
+37 wallpapers, three player colours, three sound sets, text speed, snow, rain or petals, moving glass blocks or a plain background behind the pages, and an old TV look with scan lines.
 
 <img src="docs/screenshots/config.png" alt="The settings screen, in front of a road lined with hydrangeas" width="850">
 

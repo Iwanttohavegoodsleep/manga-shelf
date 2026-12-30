@@ -1,6 +1,6 @@
 /** The player itself: its size, its painted body, and everything that moves. */
 import { $, calm, isTall } from "./dom.js";
-import { settings, state } from "./state.js";
+import { settings, state, savePreferences } from "./state.js";
 import { dither, drawIcons, readableContext, silverText } from "./pixels.js";
 import { drawGlass } from "./glass.js";
 import { audioAnalyser } from "./sounds.js";
@@ -225,7 +225,10 @@ function drawFrame() {
   if (!start.hidden) {
     if (start.classList.contains("on") && !start.classList.contains("off")) drawStart(time);
   }
-  if ($("reader").hidden && !$("player").hidden) {
+  if (!$("reader").hidden) {
+    skipGlass = !skipGlass;
+    if (!skipGlass && settings.readerBackground !== "blank") drawReaderGlass(time);
+  } else if (!$("player").hidden) {
     drawBars();
     if (state.screen === "story") {
       drawWeather();
@@ -251,14 +254,28 @@ export function startMoving() {
   }
 }
 
-/** The reader's background stands still, so nothing distracts from the page. */
+// Behind the pages of the reader: glass blocks drifting slowly, or only the still blue fog.
+
+const readerContext = readableContext($("reader-glass"));
+
+/** Fits the reader's background to the window and shows the chosen kind. */
 export function drawReaderBackground() {
-  const canvas = $("reader-glass");
-  canvas.width = Math.ceil(innerWidth / state.scale);
-  canvas.height = Math.ceil(innerHeight / state.scale);
-  const context = readableContext(canvas);
-  drawGlass(context, canvas.width, canvas.height, 23000, { strength: 0.6 });
-  context.fillStyle = "#02061f88";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  dither(context, canvas.width, canvas.height, 14);
+  $("reader-background").textContent = settings.readerBackground === "blank" ? "BG: BLANK" : "BG: ANIMATED";
+  resize($("reader-glass"), Math.ceil(innerWidth / state.scale), Math.ceil(innerHeight / state.scale));
+  drawReaderGlass(performance.now());
+}
+
+export function changeReaderBackground() {
+  settings.readerBackground = settings.readerBackground === "blank" ? "animated" : "blank";
+  savePreferences();
+  drawReaderBackground();
+}
+
+function drawReaderGlass(time) {
+  const { width, height } = $("reader-glass");
+  const hasBlocks = settings.readerBackground !== "blank";
+  drawGlass(readerContext, width, height, 23000 + (hasBlocks ? time / 2 : 0), { strength: 0.6, hasBlocks });
+  readerContext.fillStyle = "#02061f88";
+  readerContext.fillRect(0, 0, width, height);
+  dither(readerContext, width, height, 14);
 }

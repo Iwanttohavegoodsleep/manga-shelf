@@ -13,9 +13,9 @@ const blocks = Array.from({ length: 26 }, (_, i) => ({
   speed: 0.2 + (i * 0.733 % 1) * 0.5,
 })).sort((a, b) => b.depth - a.depth);
 
-export function drawGlass(context, width, height, time, { bright = false, strength = 1 } = {}) {
+export function drawGlass(context, width, height, time, { bright = false, strength = 1, hasBlocks = true } = {}) {
   drawFog(context, width, height, time, bright);
-  for (const block of blocks) drawBlock(context, width, height, time, block, strength);
+  if (hasBlocks) for (const block of blocks) drawBlock(context, width, height, time, block, strength);
 }
 
 function drawFog(context, width, height, time, bright) {

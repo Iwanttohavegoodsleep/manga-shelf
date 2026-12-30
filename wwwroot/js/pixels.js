@@ -14,6 +14,19 @@ export const makeCanvas = (width, height) =>
 /** A context for canvases whose pixels are read back often. */
 export const readableContext = (canvas) => canvas.getContext("2d", { willReadFrequently: true });
 
+/** What each brightness becomes at each of the 16 dots of the pattern. Moving pictures need this many times a second. */
+const shadeTables = new Map();
+
+function shadesFor(step) {
+  if (!shadeTables.has(step)) {
+    shadeTables.set(step, Array.from({ length: 16 }, (_, dot) => {
+      const nudge = (bayerAt(dot & 3, dot >> 2) / 16 - 0.47) * step;
+      return Uint8ClampedArray.from({ length: 256 }, (_, shade) => Math.round((shade + nudge) / step) * step);
+    }));
+  }
+  return shadeTables.get(step);
+}
+
 /**
  * Reduces a picture to a few colours with a dot pattern in between.
  * With cutoff, see-through pixels become either solid or empty.
@@ -21,6 +34,7 @@ export const readableContext = (canvas) => canvas.getContext("2d", { willReadFre
 export function dither(context, width, height, step, cutoff) {
   const image = context.getImageData(0, 0, width, height);
   const data = image.data;
+  const shades = shadesFor(step);
   for (let y = 0, i = 0; y < height; y++) {
     for (let x = 0; x < width; x++, i += 4) {
       if (cutoff) {
@@ -30,10 +44,10 @@ export function dither(context, width, height, step, cutoff) {
         }
         data[i + 3] = 255;
       }
-      const nudge = (bayerAt(x, y) / 16 - 0.47) * step;
-      for (let channel = i; channel < i + 3; channel++) {
-        data[channel] = Math.round((data[channel] + nudge) / step) * step;
-      }
+      const row = shades[(y & 3) * 4 + (x & 3)];
+      data[i] = row[data[i]];
+      data[i + 1] = row[data[i + 1]];
+      data[i + 2] = row[data[i + 2]];
     }
   }
   context.putImageData(image, 0, 0);

@@ -28,6 +28,8 @@ export const settings = {
   /** How the reader shows pages: "one", "two" or "strip". */
   layout: "two",
   stripZoom: 1,
+  /** Behind the pages: "animated" glass blocks, or "blank" without them. */
+  readerBackground: "animated",
   knowsReader: false,
   ...stored.settings,
 };

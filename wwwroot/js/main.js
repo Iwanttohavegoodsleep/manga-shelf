@@ -8,7 +8,7 @@ import {
   toggleMusic, togglePlaylist, updateMusic,
 } from "./music.js";
 import { chooseWallpaper, closeWallpapers, loadWallpapers, openWallpapers } from "./wallpapers.js";
-import { drawBody, drawReaderBackground, fitPlayer, startMoving, startWeather } from "./player.js";
+import { changeReaderBackground, drawBody, drawReaderBackground, fitPlayer, startMoving, startWeather } from "./player.js";
 import { chaptersOf, nextChapter, openChapters } from "./manga.js";
 import {
   continueText, drawChoices, drawTitleBar, loadShelf, read, say, showManga, tellStory, toggleText,
@@ -252,6 +252,7 @@ const buttons = {
   "reader-chapters": () => openChapterList(state.current),
   "reader-auto": toggleAuto,
   "reader-pages": nextLayout,
+  "reader-background": changeReaderBackground,
   "reader-zoom": toggleZoom,
   "reader-save": savePlace,
   "reader-download": downloadOpenChapter,
@@ -302,6 +303,7 @@ const BACK_BUTTONS = new Set([
 ]);
 const READER_TOOLS = new Set([
   "reader-music", "reader-auto", "reader-pages", "reader-zoom", "reader-save", "reader-download",
+  "reader-background",
 ]);
 const PAGE_ACTIONS = ["turn", "page", "filter", "chapterStep"];
 

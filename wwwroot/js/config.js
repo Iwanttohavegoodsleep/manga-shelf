@@ -27,6 +27,7 @@ export function drawConfig() {
     buttons("Text speed", "textSpeed", ["Slow", "Normal", "Instant"].map((name) => [name, name])),
     buttons("Weather", "weather", [["snow", "Snow"], ["rain", "Rain"], ["petals", "Petals"], ["none", "Clear"]]),
     chooser("Wallpaper", "choose-wallpaper", wallpaperName()),
+    buttons("Behind pages", "readerBackground", [["animated", "Animated"], ["blank", "Blank"]]),
     buttons("Player colour", "skin", [["navy", "Navy"], ["black", "Black"], ["wine", "Wine"]]),
     buttons("Old TV look", "tvLook", [["all", "Everything"], ["pictures", "Pictures"], ["off", "Off"]]),
     state.isGuest ? '<span>Guest shelf</span><div><button class="btn" id="reset-shelf">START AGAIN</button></div>' : "",
