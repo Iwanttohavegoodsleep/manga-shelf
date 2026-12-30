@@ -4,7 +4,7 @@
 
 マンガシェルフ
 
-**A manga tracker and reader that looks like a visual novel from 2002.**
+**A manga tracker and reader that looks like a PC program from the early 2000s.**
 
 [![CI](https://github.com/Iwanttohavegoodsleep/manga-shelf/actions/workflows/ci.yml/badge.svg)](https://github.com/Iwanttohavegoodsleep/manga-shelf/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10-2b4fb8)
@@ -25,7 +25,7 @@ Manga Shelf remembers what you read, how far you got and what you thought of it.
 
 <img src="docs/screenshots/library.png" alt="The library with Chobits, Nana, Grand Blue Dreaming, Kobato and four more, in front of a sunflower field" width="850">
 
-**Each manga opens like a scene in a visual novel**, with its cover as the background and your next chapter as the first choice.
+**Each manga gets its own screen**, with its cover as the background and your next chapter as the first choice.
 
 <img src="docs/screenshots/story.png" alt="The story screen for Chobits, offering to read chapter 13" width="850">
 
